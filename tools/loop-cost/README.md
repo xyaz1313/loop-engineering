@@ -20,6 +20,32 @@ npm install
 npm test
 ```
 
+## Example Output
+
+Illustrative example — running `npx @cobusgreyling/loop-cost --pattern daily-triage --level L1` produces output similar to this:
+
+```
+Loop Cost Estimate — Daily Triage (daily-triage)
+══════════════════════════════════════════════════
+Cadence: 1d-2h  →  12 runs/day
+Level: L1  ·  Registry tier: low
+Suggested daily cap: 100k tokens
+
+Daily token estimates:
+  Early-exit / no-op:  60k  (5k/run)
+  Full triage:         600k  (50k/run)
+  Action every run:    2.4M  (200k/run)
+  Realistic blend:     276k  (L1: 60% no-op, 40% full triage)
+
+Warnings:
+  ! Worst case (action every run) exceeds suggested cap (100k/day).
+  ! Realistic estimate exceeds suggested daily cap — slow cadence or tighten scope.
+
+Docs: docs/operating-loops.md · Scaffold: npx @cobusgreyling/loop-init
+```
+
+Exact numbers vary with registry cost metadata and cadence overrides; use `--json` for machine-readable output.
+
 ## Options
 
 | Flag | Description |
